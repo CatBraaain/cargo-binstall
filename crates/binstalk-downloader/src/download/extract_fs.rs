@@ -233,9 +233,9 @@ impl ExtractFs for ExtractDir {
     }
 
     fn hard_link(&mut self, name: &EntryName, target: &EntryName) -> io::Result<()> {
-        // `target` itself, as `link(2)` does on Linux, without following
-        // symlinks, which would make each hard link cost a lookup the archive
-        // can make slow.
+        // `target` itself, as named, without following symlinks, not even in
+        // the dirs it is in (unlike `link(2)`), which would make each hard
+        // link cost a lookup the archive can make slow.
         let entry = match self.extracted_files.entry(target.as_path()) {
             Some(ExtractedFilesEntry::File(file) | ExtractedFilesEntry::HardLink(file)) => {
                 ExtractedFilesEntry::HardLink(file.clone())
@@ -465,6 +465,17 @@ mod tests {
             assert_eq!(link.link_kind, Some(LinkKind::HardLink), "{path}");
             assert!(Arc::ptr_eq(&link.source, &f.source), "{path}");
         }
+    }
+
+    #[test]
+    fn hard_links_do_not_go_through_symlinks() {
+        let tmp = TempDir::new().unwrap();
+        let mut dir = extract_dir(tmp.path());
+        dir.write_file(&name("d/f"), &mut &b"1"[..]).unwrap();
+        dir.symlink(&name("s"), &name("d")).unwrap();
+        dir.hard_link(&name("l"), &name("s/f")).unwrap();
+
+        assert!(dir.into_extracted_files().entry(Path::new("l")).is_none());
     }
 
     #[test]
