@@ -772,6 +772,10 @@ mod tests {
         let not_allowed = empty_response("405 Method Not Allowed");
         let not_found = empty_response("404 Not Found");
         let error = empty_response("500 Internal Server Error");
+        // Cut short, then continued, or not.
+        let cut_short = "HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\nok";
+        let the_rest = "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes 2-3/4\r\n\
+            Content-Length: 2\r\nConnection: close\r\n\r\nok";
 
         let server = TestServer::bind().await;
         let addr = server.addr();
@@ -783,7 +787,8 @@ mod tests {
                 not_found,
             ]
             .into_iter()
-            .chain(std::iter::repeat_n(error, usize::from(MAX_RETRY_COUNT) + 1)),
+            .chain(std::iter::repeat_n(error, usize::from(MAX_RETRY_COUNT)))
+            .chain([cut_short, the_rest, cut_short, ok, cut_short].map(|r| r.as_bytes().to_vec())),
         );
         let url = |addr| {
             Url::parse(&format!(
@@ -802,6 +807,11 @@ mod tests {
             .unwrap();
         errors.push(client.get(url(addr)).send(true).await.unwrap_err());
         errors.push(client.get(url(addr)).send(true).await.unwrap_err());
+        let download = || crate::download::Download::new(client.clone(), url(addr)).into_bytes();
+        assert_eq!(&download().await.unwrap()[..], b"okok");
+        errors.push(download().await.unwrap_err());
+        // Continued once the server is gone.
+        errors.push(download().await.unwrap_err());
         // Each sent its credentials as basic auth, the `HEAD` too.
         for request in served.requests().await {
             assert!(
