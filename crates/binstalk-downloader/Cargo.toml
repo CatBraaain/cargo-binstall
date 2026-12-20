@@ -156,3 +156,4 @@ tokio = { version = "1.52.3", features = [
     "io-util",
 ], default-features = false }
 time = "0.3.55"
+tracing-subscriber = { version = "0.3.23", features = ["fmt"], default-features = false }
