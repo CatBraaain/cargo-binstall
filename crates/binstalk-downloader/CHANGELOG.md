@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-downloader-v0.17.0...binstalk-downloader-v0.18.0) - 2026-12-21
+
+### Added
+
+- *(downloader)* cancel dropped Windows lookups, run resolver tests on Windows CI ([#3004](https://github.com/cargo-bins/cargo-binstall/pull/3004))
+
+### Other
+
+- async extraction with block_in_place writes, bins found by fetchers ([#2995](https://github.com/cargo-bins/cargo-binstall/pull/2995))
+
 ## [0.17.0](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-downloader-v0.16.0...binstalk-downloader-v0.17.0) - 2026-12-20
 
 ### Added

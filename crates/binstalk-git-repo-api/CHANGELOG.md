@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-git-repo-api-v0.7.0...binstalk-git-repo-api-v0.7.1) - 2026-12-21
+
+### Other
+
+- updated the following local packages: binstalk-downloader
+
 ## [0.7.0](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-git-repo-api-v0.6.1...binstalk-git-repo-api-v0.7.0) - 2026-12-20
 
 ### Other

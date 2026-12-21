@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.34.1](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-v0.34.0...binstalk-v0.34.1) - 2026-12-21
+
+### Other
+
+- async extraction with block_in_place writes, bins found by fetchers ([#2995](https://github.com/cargo-bins/cargo-binstall/pull/2995))
+
 ## [0.34.0](https://github.com/cargo-bins/cargo-binstall/compare/binstalk-v0.33.0...binstalk-v0.34.0) - 2026-12-20
 
 ### Added
